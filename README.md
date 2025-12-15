@@ -1,44 +1,33 @@
-# Home Assistant Add-on: VS Code Server
+# Home Assistant Add-on: Coder (code-server)
 
 [![License][license-shield]](LICENSE.md)
 
-## About
-
-This repository contains a Home Assistant add-on that provides VS Code Server
-(code-server) - a full VS Code experience running in your browser.
+A Home Assistant add-on providing [code-server](https://github.com/coder/code-server) - VS Code running in your browser.
 
 ## Installation
 
-1. Add this repository to your Home Assistant add-on store:
-   - Navigate to **Settings** → **Add-ons** → **Add-on Store**
-   - Click the three dots in the top right corner
-   - Select **Repositories**
-   - Add this repository URL: `https://github.com/yourusername/addon-coder`
+1. Add this repository to your Home Assistant:
+   - **Settings** → **Add-ons** → **Add-on Store** → ⋮ → **Repositories**
+   - Add: `https://github.com/mekenthompson/hass-addon-coder`
 
-2. Find "VS Code Server (Coder)" in the add-on store and click **Install**
+2. Install "Coder (code-server)" from the add-on store
 
-3. Configure a password (recommended) and start the add-on
+3. Configure and start
 
 ## Features
 
-- 🖥️ Full VS Code experience in your browser
-- 📁 Direct access to Home Assistant configuration
-- 🔌 Install extensions from the marketplace
-- 🔒 Password protection support
-- 🌐 Ingress support for seamless integration
+- Full VS Code in browser
+- Direct access to Home Assistant config
+- Extension marketplace support
+- Password protection
+- Ingress integration
 
 ## Documentation
 
-See the [DOCS.md](coder/DOCS.md) for full documentation.
-
-## Support
-
-Got questions?
-
-- Join the [Home Assistant Community Forum](https://community.home-assistant.io/)
+See [coder/DOCS.md](coder/DOCS.md) for configuration options and usage.
 
 ## License
 
-MIT License - see [LICENSE.md](LICENSE.md) for details.
+MIT - see [LICENSE.md](LICENSE.md)
 
-[license-shield]: https://img.shields.io/github/license/yourusername/addon-coder.svg
+[license-shield]: https://img.shields.io/github/license/mekenthompson/hass-addon-coder.svg

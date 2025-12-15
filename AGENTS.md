@@ -7,7 +7,7 @@ This is a Home Assistant add-on repository for VS Code Server (code-server by Co
 ## Repository Structure
 
 ```
-addon-coder/
+hass-addon-coder/
 ├── coder/                    # The add-on directory
 │   ├── config.yaml           # Add-on configuration (name, ports, schema, etc.)
 │   ├── build.yaml            # Build configuration (base images per arch)
@@ -55,8 +55,8 @@ No local build commands - add-ons are built by Home Assistant Supervisor.
 
 To test locally with Docker:
 ```bash
-docker build -t addon-coder ./coder
-docker run -p 8080:8080 addon-coder
+docker build -t hass-addon-coder ./coder
+docker run -p 8080:8080 hass-addon-coder
 ```
 
 ## Code Style

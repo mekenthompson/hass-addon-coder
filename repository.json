@@ -1,5 +1,5 @@
 {
-  "name": "VS Code Server Add-on Repository",
-  "url": "https://github.com/yourusername/addon-coder",
-  "maintainer": "Your Name <your.email@example.com>"
+  "name": "Coder Add-on Repository",
+  "url": "https://github.com/mekenthompson/hass-addon-coder",
+  "maintainer": "Meken Thompson"
 }
