@@ -1,0 +1,25 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# Home Assistant Add-on: VS Code Server (Coder)
+# Configures code-server before running
+# ==============================================================================
+
+bashio::log.info "Preparing VS Code Server..."
+
+# Create data directory for code-server
+if ! bashio::fs.directory_exists '/data/code-server'; then
+    mkdir -p /data/code-server
+fi
+
+# Create user data directory
+if ! bashio::fs.directory_exists '/data/code-server/User'; then
+    mkdir -p /data/code-server/User
+fi
+
+# Create extensions directory
+if ! bashio::fs.directory_exists '/data/code-server/extensions'; then
+    mkdir -p /data/code-server/extensions
+fi
+
+bashio::log.info "VS Code Server preparation complete"

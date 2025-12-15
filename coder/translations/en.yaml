@@ -1,0 +1,10 @@
+---
+configuration:
+  password:
+    name: Password
+    description: The password to access VS Code Server. Leave empty to disable authentication (not recommended).
+  log_level:
+    name: Log Level
+    description: Controls the verbosity of the add-on logs.
+network:
+  8080/tcp: VS Code Server web interface

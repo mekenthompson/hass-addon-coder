@@ -1,0 +1,35 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# Home Assistant Add-on: VS Code Server (Coder)
+# Runs code-server
+# ==============================================================================
+
+declare -a options
+
+bashio::log.info "Starting VS Code Server..."
+
+# Build code-server arguments
+options+=(--bind-addr=0.0.0.0:8080)
+options+=(--user-data-dir=/data/code-server)
+options+=(--extensions-dir=/data/code-server/extensions)
+options+=(--disable-telemetry)
+options+=(--disable-update-check)
+
+# Handle authentication
+if bashio::config.has_value 'password'; then
+    export PASSWORD
+    PASSWORD=$(bashio::config 'password')
+    options+=(--auth=password)
+else
+    options+=(--auth=none)
+    bashio::log.warning "No password set - authentication is disabled!"
+fi
+
+# Set default workspace to Home Assistant config
+options+=(/homeassistant)
+
+bashio::log.info "code-server options: ${options[*]}"
+
+# Run code-server
+exec code-server "${options[@]}"

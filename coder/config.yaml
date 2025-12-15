@@ -1,0 +1,32 @@
+---
+name: VS Code Server (Coder)
+version: 1.0.0
+slug: coder
+description: VS Code in the browser powered by Coder code-server
+url: https://github.com/coder/code-server
+webui: http://[HOST]:[PORT:8080]
+startup: application
+arch:
+  - aarch64
+  - amd64
+init: false
+map:
+  - homeassistant_config:rw
+  - addon_config:rw
+  - ssl:ro
+  - share:rw
+ports:
+  8080/tcp: 8080
+ports_description:
+  8080/tcp: VS Code Server web interface
+hassio_api: true
+auth_api: true
+ingress: true
+ingress_port: 8080
+panel_icon: mdi:microsoft-visual-studio-code
+panel_title: VS Code
+options:
+  password: ""
+schema:
+  password: str?
+  log_level: list(trace|debug|info|notice|warning|error|fatal)?
