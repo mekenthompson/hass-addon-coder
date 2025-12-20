@@ -5,16 +5,25 @@ FROM ${BUILD_FROM}
 # Set shell
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
+# Code-server version - update this to upgrade upstream
+ARG CODE_SERVER_VERSION="4.107.0"
+
 # Setup base system and install code-server
+# hadolint ignore=DL3008
 RUN \
     apt-get update \
     && apt-get install -y --no-install-recommends \
-        curl=7.* \
-        git=1:2.* \
-        procps=2:* \
-        openssh-client=1:* \
+        curl \
+        git \
+        procps \
+        openssh-client \
+        ca-certificates \
     \
-    && curl -fsSL https://code-server.dev/install.sh | sh \
+    && ARCH="$(dpkg --print-architecture)" \
+    && curl -fsSL \
+        "https://github.com/coder/code-server/releases/download/v${CODE_SERVER_VERSION}/code-server_${CODE_SERVER_VERSION}_${ARCH}.deb" \
+        -o /tmp/code-server.deb \
+    && dpkg -i /tmp/code-server.deb \
     \
     && apt-get clean \
     && rm -fr \
@@ -47,10 +56,10 @@ LABEL \
     io.hass.arch="${BUILD_ARCH}" \
     io.hass.type="addon" \
     io.hass.version=${BUILD_VERSION} \
-    maintainer="Home Assistant Add-ons" \
+    maintainer="Meken Thompson" \
     org.opencontainers.image.title="${BUILD_NAME}" \
     org.opencontainers.image.description="${BUILD_DESCRIPTION}" \
-    org.opencontainers.image.vendor="Home Assistant Add-ons" \
+    org.opencontainers.image.vendor="Meken Thompson" \
     org.opencontainers.image.licenses="MIT" \
     org.opencontainers.image.source="https://github.com/${BUILD_REPOSITORY}" \
     org.opencontainers.image.documentation="https://github.com/${BUILD_REPOSITORY}/blob/main/README.md" \

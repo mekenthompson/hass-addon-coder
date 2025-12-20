@@ -1,11 +1,12 @@
 #!/command/with-contenv bashio
 # shellcheck shell=bash
 # ==============================================================================
-# Home Assistant Add-on: VS Code Server (Coder)
+# Home Assistant Add-on: VS Code Server
 # Runs code-server
 # ==============================================================================
 
 declare -a options
+declare workspace
 
 bashio::log.info "Starting VS Code Server..."
 
@@ -21,15 +22,31 @@ if bashio::config.has_value 'password'; then
     export PASSWORD
     PASSWORD=$(bashio::config 'password')
     options+=(--auth=password)
+    bashio::log.info "Password authentication enabled"
 else
     options+=(--auth=none)
-    bashio::log.warning "No password set - authentication is disabled!"
+    bashio::log.info "Authentication disabled (using Ingress)"
 fi
 
-# Set default workspace to Home Assistant config
-options+=(/homeassistant)
+# Get default workspace
+if bashio::config.has_value 'default_workspace'; then
+    workspace=$(bashio::config 'default_workspace')
+else
+    workspace="/homeassistant"
+fi
 
-bashio::log.info "code-server options: ${options[*]}"
+# Validate workspace exists
+if [[ ! -d "${workspace}" ]]; then
+    bashio::log.warning "Workspace '${workspace}' does not exist, falling back to /homeassistant"
+    workspace="/homeassistant"
+fi
+
+options+=("${workspace}")
+
+bashio::log.info "code-server configuration:"
+bashio::log.info "  Workspace: ${workspace}"
+bashio::log.info "  Data dir: /data/code-server"
+bashio::log.info "  Auth: $(bashio::config.has_value 'password' && echo 'password' || echo 'none')"
 
 # Run code-server
 exec code-server "${options[@]}"
